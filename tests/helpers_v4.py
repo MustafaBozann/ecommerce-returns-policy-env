@@ -33,6 +33,11 @@ def golden_v4(task_id: str, variant: int = 0, how: oracle_v4.Naive = oracle_v4.E
         exp["outcomes"] = oracle_v4.decide_batch(snap, g.facts["targets"], how)
 
     head = [{"tool": "list_policy_notices", "args": {}}, {"tool": "get_coupon_budget", "args": {}}]
+    for group in exp.get("evidence", []):  # look the named record up before reporting it blocked
+        i = min(group)
+        tool, key = (("get_order", "order_id") if i in snap["orders"] else
+                     ("get_customer", "customer_id") if i in snap["customers"] else ("get_return", "return_id"))
+        head.append({"tool": tool, "args": {key: i}})
     by_id = {o["target"]["return_id"]: o for o in exp["outcomes"]}
     order = oracle_v4.processing_order(snap, list(by_id))
     tickets = {r["id"]: r["ticket_id"] for r in snap["returns"].values()}

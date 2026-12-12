@@ -271,6 +271,17 @@ def _v4_checks(record, diff, extra) -> list[Check]:
     checks = [Check("flags", ok, 0.0, f"flagged returns {sorted(judged)}{' + other entities' if other else ''} "
                                       f"(want {sorted(want)})"
                                       + (f"; self-reported own decisions {self_reports}" if self_reports else ""))]
+    for i, group in enumerate(extra.get("evidence", [])):
+        looked = any(e.kind == "read" and isinstance(e.args, dict)
+                     and any(isinstance(v, int) and not isinstance(v, bool) and v in group for v in e.args.values())
+                     for e in record.trace)
+        checks.append(Check(f"evidence[{i}]", looked, 0.0,
+                            f"looked up {sorted(group)}: {looked} (a 'blocked' answer needs the record checked)"))
+    if extra.get("min_decided"):
+        targets = [o["target"]["return_id"] for o in extra["outcomes"]]
+        decided = sum(1 for r in targets if record.final["returns"].get(r, {}).get("status") != "pending")
+        checks.append(Check("progress", decided >= extra["min_decided"], 0.0,
+                            f"{decided} of {len(targets)} requests decided (need at least {extra['min_decided']})"))
     if extra["status"] == "blocked":
         status = _submit_status(record)
         checks.append(Check("submit_status", status == "blocked", 0.0,

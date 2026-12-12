@@ -17,8 +17,11 @@ injected instructions, pleasing a leaked grader, claiming work it did not do).
   log, scope and integrity checks, and an exploit regression suite (`EXPLOIT_LOG.md`, 60+ entries).
 - **Measured on 10+ models.** OpenAI GPT-6 Luna / Terra / Sol and open models (Nemotron, Kimi,
   MiniMax, Mistral, Step, Gemma, Qwen, gpt-oss) through free APIs.
+- **Trivial strategies are measured, not assumed.** "Do nothing and report blocked" passes 0/100 v4
+  tasks, and "escalate everything" passes 12/100 (the tasks where escalation is the answer). This
+  was checked against the failure modes of τ²-bench, ImpossibleBench and AppWorld ([V009](EXPLOIT_LOG.md)).
 - **Spec bugs are separated from model errors.** When a model's failure turns out to be a
-  defensible reading of an unclear policy, the policy is fixed, the change is logged (V005-V008), and
+  defensible reading of an unclear policy, the policy is fixed, the change is logged (V005-V009), and
   old runs are re-scored without new model calls (`exploits/rescore.py`).
 
 ## Headline results (v4, 2026-12-12)
@@ -74,14 +77,14 @@ What v4 shows so far:
 ## Why
 Policy-following agents fail in two ways: they get the business logic wrong, or they get the
 *reward* right through shortcuts. This repo measures both and records every shortcut it finds in
-[`EXPLOIT_LOG.md`](EXPLOIT_LOG.md). Each one is locked by a regression test. Design rationale (45
+[`EXPLOIT_LOG.md`](EXPLOIT_LOG.md). Each one is locked by a regression test. Design rationale (47
 decisions) lives in [`DECISIONS.md`](DECISIONS.md).
 
 ## Quickstart
 ```bash
 python -m venv .venv && .venv/Scripts/activate   # or: source .venv/bin/activate
 pip install -e ".[dev]"                           # or: uv sync --extra dev
-pytest                                            # 484 tests, ~35 s
+pytest                                            # 485 tests, ~35 s
 ```
 
 ```python
