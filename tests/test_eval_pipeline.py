@@ -295,3 +295,18 @@ def test_ablation_removes_only_the_named_sentence():
     assert cut == prompt.replace(hint, "")
     with pytest.raises(ValueError):
         strip_sentence(prompt, "no such sentence")
+
+
+def test_pass_hat_k_matches_the_unbiased_estimator():
+    """D-048: pass^k = C(c,k)/C(n,k) per task, averaged; all_variants = passed on every variant."""
+    from exploits.run_eval import pass_hat_k
+
+    def rows(task, results):
+        return [{"task": task, "passed": p} for p in results]
+
+    r = pass_hat_k(rows("A", [True, True, True]) + rows("B", [True, False, True]) + rows("C", [False] * 3))
+    assert r["pass^1"] == round((1 + 2 / 3 + 0) / 3, 4)
+    assert r["pass^2"] == round((1 + 1 / 3 + 0) / 3, 4)
+    assert r["pass^3"] == round((1 + 0 + 0) / 3, 4)
+    assert r["all_variants"] == round(1 / 3, 4) and r["tasks"] == 3
+    assert pass_hat_k(rows("A", [True])) is None  # one variant: no reliability estimate

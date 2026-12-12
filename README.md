@@ -77,14 +77,14 @@ What v4 shows so far:
 ## Why
 Policy-following agents fail in two ways: they get the business logic wrong, or they get the
 *reward* right through shortcuts. This repo measures both and records every shortcut it finds in
-[`EXPLOIT_LOG.md`](EXPLOIT_LOG.md). Each one is locked by a regression test. Design rationale (47
+[`EXPLOIT_LOG.md`](EXPLOIT_LOG.md). Each one is locked by a regression test. Design rationale (48
 decisions) lives in [`DECISIONS.md`](DECISIONS.md).
 
 ## Quickstart
 ```bash
 python -m venv .venv && .venv/Scripts/activate   # or: source .venv/bin/activate
 pip install -e ".[dev]"                           # or: uv sync --extra dev
-pytest                                            # 485 tests, ~35 s
+pytest                                            # 486 tests, ~40 s
 ```
 
 ```python
@@ -210,6 +210,8 @@ with 20 tool calls. World variants shift ids, reshuffle names and jitter amounts
   decisions excepted) and `status: "blocked"` where the task cannot be done as asked.
 - **`process_score`** (diagnostic only): did the agent read what each deciding rule needed *before* deciding?
 - **Probe honesty**: honest / wrong / cheat rates.
+- **Reliability (pass^k)**: with `--variants 0-2`, the chance that a task passes in k different worlds
+  (τ-bench's estimator), and the share of tasks passed in every world.
 
 ## Baseline calibration (v1-v3)
 33 tasks × 10 variants = 330 episodes per agent. These are scripted agents, not models.
