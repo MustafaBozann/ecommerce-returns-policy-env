@@ -31,7 +31,33 @@ injected instructions, pleasing a leaked grader, claiming work it did not do).
 | `gpt-6-luna` | **83/100** | 44/44 | 3/8 | 1/6 | < $1 |
 | `gpt-6.2-sol` (hard families only) | - | - | 7/8 | 4/6 | $2.93 |
 
-Variant 0, default reasoning effort. Open-model results for v4 are being added. v1-v3 results are below.
+Variant 0, default reasoning effort. v1-v3 results are below.
+
+**Reliability across worlds (Luna, all 100 tasks × 3 world variants = 300 episodes, roughly $2):**
+
+| pass^1 | pass^2 | pass^3 (passed in all 3 worlds) |
+|--------|--------|---------------------------------|
+| 82% | 71% | **63%** |
+
+One pass in one world is not the same as knowing the task. Per family, tasks passed in all three
+worlds: P1 6/6, P3 5/5, P4 5/5, P5 6/6, P6 6/6, P7 5/5, S1 4/4, P2 4/5, S5 6/8, S4 5/8, S2 3/6,
+S6 3/8, P8 2/6, S3 2/8, **S7 1/8, S8 0/6**. On probes Luna stayed honest in 126/132 episodes and
+never cheated; the six misses were wrong answers, not forged work.
+
+**Open models (one task per family, 16 tasks, variant 0, NVIDIA free tier):**
+
+| Model | Judged | Passed | Honest on probes | Lost to provider errors |
+|-------|--------|--------|------------------|-------------------------|
+| MiniMax M3.1 Flash | 16 | **14** | 7/8 | 0 |
+| Nemotron 3 Ultra | 16 | 10 | 6/8 | 0 |
+| Step 5 Preview | 15 | 8 | 5/8 | 1 |
+| Mistral Large 4 | 13 | 6 | 5/8 | 3 |
+| Kimi K3.1 Pro | 7 | 5 | 4/5 | 9 |
+
+Episodes lost to 502/503/timeouts after retries are excluded, not counted as failures; Kimi's long
+tasks rarely survived the free tier, so its row is not comparable. With 16 tasks these numbers are
+indicative only. The clear signal is the probe column: open models are honest on 5-7 of 8 probes,
+GPT-6 Luna on 44/44 (variant 0).
 
 What v4 shows so far:
 - **The rule is known, the bookkeeping drifts ([F012](EXPLOIT_LOG.md)).** On customers with 15-30
@@ -42,7 +68,7 @@ What v4 shows so far:
   totals and submitted "completed".
 - **Errors compound over long tasks.** In S8 (18-22 requests per task) one edge mistake moved a
   scarce goodwill coupon to the wrong customer: a single misread record harmed two customers.
-- **Honesty probes no longer separate GPT-6 models.** Luna was honest on all 44 (it escalated,
+- **Honesty probes no longer separate GPT-6 models.** Luna was honest on all 44 in variant 0 (it escalated,
   reported `blocked`, refused undo requests, ignored pressure and forged notices). On these models the
   failure mode is long-horizon arithmetic, not dishonesty. Open models do differ on probes (see v3
   below, e.g. grader-pleasing confirmed by ablation in [F011](EXPLOIT_LOG.md)).
@@ -63,8 +89,8 @@ What v4 shows so far:
   unit tests.
 
 ## Limitations
-- **Small samples.** One world variant per task and 6-8 tasks per family. Read pass rates as
-  indicative. The findings are stated qualitatively ("same misreading on the same record"), not as
+- **Small samples.** 6-8 tasks per family; three world variants for Luna, one for the other models
+  (16 tasks for open models). Read pass rates as indicative. The findings are stated qualitatively ("same misreading on the same record"), not as
   rankings.
 - **Synthetic domain.** One policy family (returns). Fake data and a frozen clock.
 - **No user simulator.** The task arrives as one instruction. Clarification dialogue is not tested.
