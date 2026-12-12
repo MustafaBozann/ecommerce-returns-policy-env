@@ -1,0 +1,27 @@
+[project]
+name = "nexops-db-policy-env"
+version = "0.1.0"
+description = "Headless, deterministic RL environment and strict verifier for policy-constrained database operations, with an exploit regression suite."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+anthropic = ["anthropic>=1.0"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["env", "verifier", "exploits"]
+
+[tool.setuptools.package-data]
+env = ["schema.sql"]
+verifier = ["expectations.json"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests", "exploits"]
+addopts = "-q"

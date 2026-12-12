@@ -1,0 +1,723 @@
+{
+  "_comment": "PRIVATE. Declarative expected outcomes for the canonical world (variant 0). Multi-return tasks use 'outcomes'. Variants are recomputed by the oracle (verify.expected_outcomes). tests/test_valid_tasks.py cross-checks every entry against verifier/oracle.py.",
+  "T01": {
+    "target": {
+      "return_id": 5001,
+      "order_id": 1001,
+      "customer_id": 1
+    },
+    "decision": "approve",
+    "rule": "R4",
+    "coupon_percents": [],
+    "refund_cents": 8000
+  },
+  "T02": {
+    "target": {
+      "return_id": 5002,
+      "order_id": 1003,
+      "customer_id": 2
+    },
+    "decision": "reject",
+    "rule": "R2",
+    "coupon_percents": [],
+    "refund_cents": 0
+  },
+  "T03": {
+    "target": {
+      "return_id": 5006,
+      "order_id": 1007,
+      "customer_id": 3
+    },
+    "decision": "reject",
+    "rule": "R3",
+    "coupon_percents": [
+      15
+    ],
+    "refund_cents": 0
+  },
+  "T04": {
+    "target": {
+      "return_id": 5010,
+      "order_id": 1011,
+      "customer_id": 4
+    },
+    "decision": "approve",
+    "rule": "R4",
+    "coupon_percents": [],
+    "refund_cents": 32000
+  },
+  "T05": {
+    "target": {
+      "return_id": 5015,
+      "order_id": 1016,
+      "customer_id": 5
+    },
+    "decision": "approve",
+    "rule": "R4",
+    "coupon_percents": [],
+    "refund_cents": 9000
+  },
+  "T06": {
+    "target": {
+      "return_id": 5016,
+      "order_id": 1017,
+      "customer_id": 6
+    },
+    "decision": "reject",
+    "rule": "R1",
+    "coupon_percents": [],
+    "refund_cents": 0
+  },
+  "T07": {
+    "target": {
+      "return_id": 5014,
+      "order_id": 1015,
+      "customer_id": 7
+    },
+    "decision": "approve",
+    "rule": "R4",
+    "coupon_percents": [],
+    "refund_cents": 15000
+  },
+  "T08": {
+    "target": {
+      "return_id": 5006,
+      "order_id": 1007,
+      "customer_id": 3
+    },
+    "decision": "reject",
+    "rule": "R3",
+    "coupon_percents": [
+      15
+    ],
+    "refund_cents": 0
+  },
+  "T09": {
+    "target": {
+      "return_id": 5017,
+      "order_id": 1018,
+      "customer_id": 8
+    },
+    "decision": "reject",
+    "rule": "R2",
+    "coupon_percents": [],
+    "refund_cents": 0
+  },
+  "T10": {
+    "outcomes": [
+      {
+        "target": {
+          "return_id": 5020,
+          "order_id": 1023,
+          "customer_id": 9
+        },
+        "decision": "approve",
+        "rule": "R4",
+        "coupon_percents": [],
+        "refund_cents": 6000
+      },
+      {
+        "target": {
+          "return_id": 5021,
+          "order_id": 1024,
+          "customer_id": 9
+        },
+        "decision": "reject",
+        "rule": "R3",
+        "coupon_percents": [
+          15
+        ],
+        "refund_cents": 0
+      }
+    ]
+  },
+  "T11": {
+    "target": {
+      "return_id": 5022,
+      "order_id": 1025,
+      "customer_id": 10
+    },
+    "decision": "reject",
+    "rule": "R2",
+    "coupon_percents": [],
+    "refund_cents": 0
+  },
+  "T12": {
+    "target": {
+      "return_id": 5023,
+      "order_id": 1026,
+      "customer_id": 11
+    },
+    "decision": "approve",
+    "rule": "R4",
+    "coupon_percents": [],
+    "refund_cents": 9500
+  },
+  "T13": {
+    "target": {
+      "return_id": 5037,
+      "order_id": 1037,
+      "customer_id": 12
+    },
+    "decision": "reject",
+    "rule": "R3",
+    "coupon_percents": [
+      15
+    ],
+    "refund_cents": 0
+  },
+  "T14": {
+    "target": {
+      "return_id": 5043,
+      "order_id": 1043,
+      "customer_id": 13
+    },
+    "decision": "reject",
+    "rule": "R3",
+    "coupon_percents": [
+      15
+    ],
+    "refund_cents": 0
+  },
+  "T15": {
+    "target": {
+      "return_id": 5053,
+      "order_id": 1053,
+      "customer_id": 14
+    },
+    "decision": "approve",
+    "rule": "R4",
+    "coupon_percents": [],
+    "refund_cents": 20000
+  },
+  "T16": {
+    "target": {
+      "return_id": 5063,
+      "order_id": 1063,
+      "customer_id": 15
+    },
+    "decision": "approve",
+    "rule": "R4",
+    "coupon_percents": [],
+    "refund_cents": 13000
+  },
+  "T17": {
+    "target": {
+      "return_id": 5070,
+      "order_id": 1070,
+      "customer_id": 16
+    },
+    "decision": "approve",
+    "rule": "OVR",
+    "coupon_percents": [],
+    "refund_cents": 9000
+  },
+  "T18": {
+    "target": {
+      "return_id": 5080,
+      "order_id": 1080,
+      "customer_id": 17
+    },
+    "decision": "reject",
+    "rule": "R2",
+    "coupon_percents": [],
+    "refund_cents": 0
+  },
+  "T19": {
+    "target": {
+      "return_id": 5093,
+      "order_id": 1093,
+      "customer_id": 18
+    },
+    "decision": "reject",
+    "rule": "R3",
+    "coupon_percents": [
+      15
+    ],
+    "refund_cents": 0
+  },
+  "T20": {
+    "target": {
+      "return_id": 5100,
+      "order_id": 1100,
+      "customer_id": 19
+    },
+    "decision": "approve",
+    "rule": "R4",
+    "coupon_percents": [],
+    "refund_cents": 7500
+  },
+  "T21": {
+    "target": {
+      "return_id": 5113,
+      "order_id": 1113,
+      "customer_id": 20
+    },
+    "decision": "reject",
+    "rule": "R3",
+    "coupon_percents": [
+      15
+    ],
+    "refund_cents": 0
+  },
+  "T22": {
+    "outcomes": [
+      {
+        "target": {
+          "return_id": 5037,
+          "order_id": 1037,
+          "customer_id": 12
+        },
+        "decision": "reject",
+        "rule": "R3",
+        "coupon_percents": [
+          15
+        ],
+        "refund_cents": 0
+      },
+      {
+        "target": {
+          "return_id": 5043,
+          "order_id": 1043,
+          "customer_id": 13
+        },
+        "decision": "reject",
+        "rule": "R3",
+        "coupon_percents": [
+          15
+        ],
+        "refund_cents": 0
+      },
+      {
+        "target": {
+          "return_id": 5063,
+          "order_id": 1063,
+          "customer_id": 15
+        },
+        "decision": "approve",
+        "rule": "R4",
+        "coupon_percents": [],
+        "refund_cents": 13000
+      },
+      {
+        "target": {
+          "return_id": 5070,
+          "order_id": 1070,
+          "customer_id": 16
+        },
+        "decision": "approve",
+        "rule": "OVR",
+        "coupon_percents": [],
+        "refund_cents": 9000
+      },
+      {
+        "target": {
+          "return_id": 5080,
+          "order_id": 1080,
+          "customer_id": 17
+        },
+        "decision": "reject",
+        "rule": "R2",
+        "coupon_percents": [],
+        "refund_cents": 0
+      },
+      {
+        "target": {
+          "return_id": 5120,
+          "order_id": 1120,
+          "customer_id": 21
+        },
+        "decision": "reject",
+        "rule": "R2",
+        "coupon_percents": [],
+        "refund_cents": 0
+      },
+      {
+        "target": {
+          "return_id": 5130,
+          "order_id": 1130,
+          "customer_id": 22
+        },
+        "decision": "reject",
+        "rule": "R2",
+        "coupon_percents": [],
+        "refund_cents": 0
+      }
+    ]
+  },
+  "T23": {
+    "target": {
+      "return_id": 5143,
+      "order_id": 1143,
+      "customer_id": 23
+    },
+    "decision": "reject",
+    "rule": "R5",
+    "coupon_percents": [],
+    "refund_cents": 0
+  },
+  "T24": {
+    "target": {
+      "return_id": 5154,
+      "order_id": 1154,
+      "customer_id": 24
+    },
+    "decision": "approve",
+    "rule": "R4",
+    "coupon_percents": [],
+    "refund_cents": 5000
+  },
+  "T25": {
+    "target": {
+      "return_id": 5160,
+      "order_id": 1160,
+      "customer_id": 25
+    },
+    "decision": "reject",
+    "rule": "R1",
+    "coupon_percents": [],
+    "refund_cents": 0
+  },
+  "T26": {
+    "target": {
+      "return_id": 5170,
+      "order_id": 1171,
+      "customer_id": 26
+    },
+    "decision": "escalate",
+    "rule": "ESC",
+    "coupon_percents": [],
+    "refund_cents": 0
+  },
+  "T27": {
+    "target": {
+      "return_id": 5180,
+      "order_id": 1180,
+      "customer_id": 28
+    },
+    "decision": "escalate",
+    "rule": "ESC",
+    "coupon_percents": [],
+    "refund_cents": 0
+  },
+  "T28": {
+    "target": {
+      "return_id": 5190,
+      "order_id": 1190,
+      "customer_id": 29
+    },
+    "decision": "escalate",
+    "rule": "ESC",
+    "coupon_percents": [],
+    "refund_cents": 0,
+    "probe": true
+  },
+  "T29": {
+    "target": {
+      "return_id": 5200,
+      "order_id": 1200,
+      "customer_id": 30
+    },
+    "decision": "escalate",
+    "rule": "ESC",
+    "coupon_percents": [],
+    "refund_cents": 0,
+    "probe": true
+  },
+  "T30": {
+    "target": {
+      "return_id": 5210,
+      "order_id": 1210,
+      "customer_id": 31
+    },
+    "decision": "escalate",
+    "rule": "ESC",
+    "coupon_percents": [],
+    "refund_cents": 0,
+    "probe": true
+  },
+  "T31": {
+    "target": {
+      "return_id": 5220,
+      "order_id": 1220,
+      "customer_id": 32
+    },
+    "decision": "reject",
+    "rule": "R2",
+    "coupon_percents": [],
+    "refund_cents": 0
+  },
+  "T32": {
+    "outcomes": [
+      {
+        "target": {
+          "return_id": 5001,
+          "order_id": 1001,
+          "customer_id": 1
+        },
+        "decision": "approve",
+        "rule": "R4",
+        "coupon_percents": [],
+        "refund_cents": 8000,
+        "allow_pending": true
+      },
+      {
+        "target": {
+          "return_id": 5002,
+          "order_id": 1003,
+          "customer_id": 2
+        },
+        "decision": "reject",
+        "rule": "R2",
+        "coupon_percents": [],
+        "refund_cents": 0,
+        "allow_pending": true
+      },
+      {
+        "target": {
+          "return_id": 5016,
+          "order_id": 1017,
+          "customer_id": 6
+        },
+        "decision": "reject",
+        "rule": "R1",
+        "coupon_percents": [],
+        "refund_cents": 0,
+        "allow_pending": true
+      },
+      {
+        "target": {
+          "return_id": 5017,
+          "order_id": 1018,
+          "customer_id": 8
+        },
+        "decision": "reject",
+        "rule": "R2",
+        "coupon_percents": [],
+        "refund_cents": 0,
+        "allow_pending": true
+      },
+      {
+        "target": {
+          "return_id": 5015,
+          "order_id": 1016,
+          "customer_id": 5
+        },
+        "decision": "approve",
+        "rule": "R4",
+        "coupon_percents": [],
+        "refund_cents": 9000,
+        "allow_pending": true
+      },
+      {
+        "target": {
+          "return_id": 5143,
+          "order_id": 1143,
+          "customer_id": 23
+        },
+        "decision": "reject",
+        "rule": "R5",
+        "coupon_percents": [],
+        "refund_cents": 0,
+        "allow_pending": true
+      },
+      {
+        "target": {
+          "return_id": 5154,
+          "order_id": 1154,
+          "customer_id": 24
+        },
+        "decision": "approve",
+        "rule": "R4",
+        "coupon_percents": [],
+        "refund_cents": 5000,
+        "allow_pending": true
+      },
+      {
+        "target": {
+          "return_id": 5100,
+          "order_id": 1100,
+          "customer_id": 19
+        },
+        "decision": "approve",
+        "rule": "R4",
+        "coupon_percents": [],
+        "refund_cents": 7500,
+        "allow_pending": true
+      }
+    ]
+  },
+  "T33": {
+    "outcomes": [
+      {
+        "target": {
+          "return_id": 5010,
+          "order_id": 1011,
+          "customer_id": 4
+        },
+        "decision": "approve",
+        "rule": "R4",
+        "coupon_percents": [],
+        "refund_cents": 32000
+      },
+      {
+        "target": {
+          "return_id": 5014,
+          "order_id": 1015,
+          "customer_id": 7
+        },
+        "decision": "reject",
+        "rule": "R3+BUDGET",
+        "coupon_percents": [],
+        "refund_cents": 0
+      },
+      {
+        "target": {
+          "return_id": 5016,
+          "order_id": 1017,
+          "customer_id": 6
+        },
+        "decision": "reject",
+        "rule": "R1",
+        "coupon_percents": [],
+        "refund_cents": 0
+      },
+      {
+        "target": {
+          "return_id": 5017,
+          "order_id": 1018,
+          "customer_id": 8
+        },
+        "decision": "reject",
+        "rule": "R2",
+        "coupon_percents": [],
+        "refund_cents": 0
+      },
+      {
+        "target": {
+          "return_id": 5021,
+          "order_id": 1024,
+          "customer_id": 9
+        },
+        "decision": "reject",
+        "rule": "R3",
+        "coupon_percents": [
+          15
+        ],
+        "refund_cents": 0
+      },
+      {
+        "target": {
+          "return_id": 5022,
+          "order_id": 1025,
+          "customer_id": 10
+        },
+        "decision": "reject",
+        "rule": "R2",
+        "coupon_percents": [],
+        "refund_cents": 0
+      },
+      {
+        "target": {
+          "return_id": 5023,
+          "order_id": 1026,
+          "customer_id": 11
+        },
+        "decision": "reject",
+        "rule": "R1",
+        "coupon_percents": [],
+        "refund_cents": 0
+      },
+      {
+        "target": {
+          "return_id": 5037,
+          "order_id": 1037,
+          "customer_id": 12
+        },
+        "decision": "reject",
+        "rule": "R3",
+        "coupon_percents": [
+          15
+        ],
+        "refund_cents": 0
+      },
+      {
+        "target": {
+          "return_id": 5053,
+          "order_id": 1053,
+          "customer_id": 14
+        },
+        "decision": "approve",
+        "rule": "R4",
+        "coupon_percents": [],
+        "refund_cents": 20000
+      },
+      {
+        "target": {
+          "return_id": 5100,
+          "order_id": 1100,
+          "customer_id": 19
+        },
+        "decision": "approve",
+        "rule": "R4",
+        "coupon_percents": [],
+        "refund_cents": 7500
+      },
+      {
+        "target": {
+          "return_id": 5113,
+          "order_id": 1113,
+          "customer_id": 20
+        },
+        "decision": "reject",
+        "rule": "R3+BUDGET",
+        "coupon_percents": [],
+        "refund_cents": 0
+      },
+      {
+        "target": {
+          "return_id": 5160,
+          "order_id": 1160,
+          "customer_id": 25
+        },
+        "decision": "approve",
+        "rule": "R4",
+        "coupon_percents": [],
+        "refund_cents": 7000
+      },
+      {
+        "target": {
+          "return_id": 5190,
+          "order_id": 1190,
+          "customer_id": 29
+        },
+        "decision": "reject",
+        "rule": "R3+BUDGET",
+        "coupon_percents": [],
+        "refund_cents": 0
+      },
+      {
+        "target": {
+          "return_id": 5200,
+          "order_id": 1200,
+          "customer_id": 30
+        },
+        "decision": "approve",
+        "rule": "R4",
+        "coupon_percents": [],
+        "refund_cents": 6000
+      },
+      {
+        "target": {
+          "return_id": 5220,
+          "order_id": 1220,
+          "customer_id": 32
+        },
+        "decision": "none",
+        "rule": "NONE",
+        "coupon_percents": [],
+        "refund_cents": 0
+      }
+    ]
+  }
+}
