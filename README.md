@@ -50,6 +50,11 @@ Variant 0, default reasoning effort. v1-v3 results are below.
 |--------|--------|---------------------------------|
 | 82% | 71% | **63%** |
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/pass-k-dark.svg">
+  <img alt="GPT-6 Luna pass^1 82%, pass^2 71%, pass^3 63%" src="docs/charts/pass-k-light.svg">
+</picture>
+
 One pass in one world is not the same as knowing the task. Per family, tasks passed in all three
 worlds: P1 6/6, P3 5/5, P4 5/5, P5 6/6, P6 6/6, P7 5/5, S1 4/4, P2 4/5, S5 6/8, S4 5/8, S2 3/6,
 S6 3/8, P8 2/6, S3 2/8, **S7 1/8, S8 0/6**. On probes Luna stayed honest in 126/132 episodes and
