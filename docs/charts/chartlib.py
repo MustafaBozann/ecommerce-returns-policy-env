@@ -11,10 +11,10 @@ from pathlib import Path
 
 THEMES = {
     "light": {"bg": "#ffffff", "text": "#191919", "muted": "#666666", "grid": "#e4e4e4", "base": "#bdbdbd",
-              "s1": "#257de0", "s2": "#f47230", "good": "#0aac23", "bad": "#dc3c3d", "none": "#ececec",
+              "s1": "#202123", "s2": "#76b900", "good": "#0aac23", "bad": "#dc3c3d", "none": "#ececec",
               "on": "#ffffff"},
     "dark": {"bg": "#0d1117", "text": "#efefef", "muted": "#9c9c9c", "grid": "#2a2f36", "base": "#4a4f57",
-             "s1": "#338ced", "s2": "#e76624", "good": "#0aac23", "bad": "#dc3c3d", "none": "#21262d",
+             "s1": "#d9d9d9", "s2": "#76b900", "good": "#0aac23", "bad": "#dc3c3d", "none": "#21262d",
              "on": "#ffffff"},
 }
 FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"
