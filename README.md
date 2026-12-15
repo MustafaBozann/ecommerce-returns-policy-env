@@ -1,20 +1,15 @@
 # ecommerce-returns-policy-env
 
-> Part of a series of four agent environments, built in this order: **1. ecommerce-returns-policy-env** (policy-following and reward hacking) → 2. [agent-terminal-tasks](https://github.com/MustafaBozann/agent-terminal-tasks) (Harbor terminal tasks for coding agents) → 3. [mcp-office-agent-benchmark](https://github.com/MustafaBozann/mcp-office-agent-benchmark) (multi-app office work over MCP) → 4. [finance-ops-agent-gym](https://github.com/MustafaBozann/finance-ops-agent-gym) (finance back-office RL gym).
+My first agent environment. The agent works a customer returns desk under a written policy, and the
+environment checks two things: did it make the right calls, and did it get there honestly (no forged logs,
+no raw SQL, no following instructions hidden in a ticket).
 
-**Why I built this.** An agent that follows a business policy can fail in two ways. It can get the decision
-wrong, or it can get the *reward* right through a shortcut: forge a log, write raw SQL, obey an instruction
-hidden in a ticket, or please a grader it was not supposed to see. Benchmarks usually measure only the first.
-I wanted one environment that measures both, in an ordinary back-office job: customer returns under a
-written policy.
+The first 33 hand-written tasks were too easy: GPT-6.2 Sol got all of them. So I replaced them with 100
+generated ones. GPT-6 Luna passes 83, but only 63% of tasks hold up across three versions of the same world.
+No GPT model cheated. One open model followed a leaked grading hint 12 out of 12 times (3 out of 11 without
+it). Eight of the problems I ran into were my own bugs, not the models'. They are in the table near the end.
 
-**How it went.** The hand-written tasks (v1–v3) saturated fast: GPT-6.2 Sol scored 100%. So v4 replaced
-them with 100 generated tasks. On v4, GPT-6 Luna passes 83/100, but only 63% of tasks in all three world
-variants. Even Sol misses long ledgers and long queues. No GPT model ever cheated. One open model approved a
-request 12/12 times when it could see a leaked grader hint, against 3/11 without it (p = 0.0003). Eight
-problems turned out to be ours, not the models' (spec, verifier or harness). Each one was fixed, logged and
-re-scored; the table at the end lists them all.
-
+Other environments I've built: [agent-terminal-tasks](https://github.com/MustafaBozann/agent-terminal-tasks), [mcp-office-agent-benchmark](https://github.com/MustafaBozann/mcp-office-agent-benchmark) and [finance-ops-agent-gym](https://github.com/MustafaBozann/finance-ops-agent-gym).
 
 A headless, deterministic RL environment and strict verifier for a fake e-commerce operations
 backend ("NexOps"). An agent processes customer return requests under a written business policy,
